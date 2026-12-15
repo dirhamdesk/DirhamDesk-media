@@ -75,6 +75,7 @@ def frame(t):
             tt = t - 17.2 - rr_ * 0.3
             if tt <= 0: continue
             x = rx * W + math.sin(tt * 3 + i) * 30; y = -60 + tt * (500 + ry * 500); spin = abs(math.cos(tt * (4 + rs * 6) + i))
+            if x < W * 0.72 and y < 660: continue
             c.save(); c.translate(x, y); c.scale(max(0.15, spin), 1)
             c.arc(0, 0, 14 + rs * 10, 0, 2 * math.pi); c.set_source_rgb(0.91, 0.72, 0.29); c.fill_preserve()
             c.set_source_rgb(0.58, 0.33, 0.05); c.set_line_width(2.5); c.stroke(); c.restore()
