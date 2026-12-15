@@ -15,10 +15,13 @@ FIELDS = {"green": (GREEN, WHITE, MINT, GOLD), "cream": (CREAM, INK_DK, (0.30, 0
 _POSES = {}
 
 
+MASCOT_3D = "/home/claude/mrd3d/mr-dirham-3d-thumbs.png"
+
+
 def pose(p):
-    if p not in _POSES:
-        _POSES[p] = cairo.ImageSurface.create_from_png(f"/home/claude/mascot/mr-dirham-{p}.png")
-    return _POSES[p]
+    if "3d" not in _POSES:
+        _POSES["3d"] = cairo.ImageSurface.create_from_png(MASCOT_3D)
+    return _POSES["3d"]
 
 
 clamp = lambda x: max(0.0, min(1.0, x))
@@ -94,8 +97,16 @@ class Ctx:
         k = back(prog(self.lt, t0, t0 + 0.55))
         if k <= 0.01: return
         img = pose(p); c = self.c
-        cy += (1 - k) * from_dy + (math.sin(self.lt * 4) * 6 if bob else 0); cx += (1 - k) * from_dx
-        c.save(); c.translate(cx, cy); c.scale(scale, scale)
+        scale *= 0.92
+        cy += (1 - k) * from_dy; cx += (1 - k) * from_dx
+        bobv = math.sin(self.lt * 3.2) * 8 if bob else 0
+        # soft floor shadow
+        c.save(); c.translate(cx, cy + img.get_height() * scale * 0.5 + 6); c.scale(1, 0.14)
+        sg = cairo.RadialGradient(0, 0, 0, 0, 0, img.get_width() * scale * 0.45)
+        sg.add_color_stop_rgba(0, 0, 0, 0, 0.35 * clamp(k)); sg.add_color_stop_rgba(1, 0, 0, 0, 0)
+        c.arc(0, 0, img.get_width() * scale * 0.45, 0, 2 * math.pi); c.set_source(sg); c.fill(); c.restore()
+        cy += bobv
+        c.save(); c.translate(cx, cy); c.rotate(math.sin(self.lt * 2.1) * 0.025); c.scale(scale, scale)
         c.translate(-img.get_width() / 2, -img.get_height() / 2)
         c.set_source_surface(img, 0, 0); c.paint_with_alpha(clamp(k * 1.4)); c.restore()
 
