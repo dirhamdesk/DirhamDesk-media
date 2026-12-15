@@ -50,7 +50,7 @@ def _glove(c, x, y, r, finger):
         c.move_to(x + dx * r * 0.7, y + dy * r * 0.7); c.line_to(x + dx * r * 2.1, y + dy * r * 2.1); c.stroke()
 
 
-def draw(c, cx, cy, R, t, arms, walk_phase=None, blink=0.0, mouth=0.0, expr="happy", look=(0, 0), calc=False):
+def draw(c, cx, cy, R, t, arms, walk_phase=None, blink=0.0, mouth=0.0, expr="happy", look=(0, 0), calc=False, brow_up=0.0):
     lw = R * 0.07
     bob = abs(math.sin(walk_phase)) * 0.06 * R if walk_phase is not None else math.sin(t * 2.2) * 0.015 * R
     by = cy - bob
@@ -111,7 +111,7 @@ def draw(c, cx, cy, R, t, arms, walk_phase=None, blink=0.0, mouth=0.0, expr="hap
             c.move_to(ex - 0.15 * R, ey - 0.19 * R + h); c.line_to(ex + 0.15 * R, ey - 0.19 * R + h)
             c.set_source_rgb(*INK); c.set_line_width(lw * 0.35); c.stroke()
         c.arc(ex, ey, 0.23 * R, 0, 2 * math.pi); c.set_source_rgb(*TIE); c.set_line_width(lw * 0.55); c.stroke()
-        brow = ey - (0.37 if expr == "shock" else 0.31) * R - mouth * 0.02 * R
+        brow = ey - (0.37 if expr == "shock" else 0.31) * R - mouth * 0.02 * R - brow_up * 0.07 * R
         c.move_to(ex - 0.14 * R, brow); c.curve_to(ex - 0.05 * R, brow - 0.06 * R, ex + 0.05 * R, brow - 0.06 * R, ex + 0.14 * R, brow)
         c.set_source_rgb(*INK); c.set_line_width(lw * 0.5); c.stroke()
     c.move_to(cx - 0.07 * R, ey); c.line_to(cx + 0.07 * R, ey); c.set_source_rgb(*TIE); c.set_line_width(lw * 0.5); c.stroke()
