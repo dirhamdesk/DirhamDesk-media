@@ -5,7 +5,8 @@ import burj
 from burj import slide, panel, end_card, text
 from ddcine import W, H, FPS, LEFT, DISP, TITLE, LABEL, NOTE, GOLD, WHITE, MINT, GREEN, ease_out, prog
 
-D = "/home/claude/ct/"
+import os
+D = os.environ.get("CTDIR", "/home/claude/ct/")
 SCENES = [D + "s1.mp4", D + "s2.mp4", D + "s3.mp4"]
 SL = 12.25
 END = 3.4
@@ -17,15 +18,15 @@ TOP, BOT = (240, 570), (1290, 1595)
 
 # captions: (scene, start, end, where, [(text, size, colour, rel_y, delay)])
 CAPS = [
-    (0, -1, 3.5, TOP, [("Just got your", DISP, WHITE, 105, -1), ("UAE licence?", DISP, GOLD, 210, -1)]),
-    (0, 3.6, 6.25, TOP, [("Your Corporate Tax", TITLE, WHITE, 100, 0), ("clock has started.", TITLE, GOLD, 190, 0.15)]),
-    (0, 6.3, 12.25, TOP, [("3 MONTHS", DISP, GOLD, 115, 0), ("to register.", TITLE, WHITE, 215, 0.2)]),
-    (1, 0.0, 3.1, TOP, [("Zero profit?", DISP, WHITE, 115, 0), ("Still register.", TITLE, GOLD, 215, 1.5)]),
-    (1, 3.15, 6.1, TOP, [("Free zone?", DISP, WHITE, 115, 0), ("Still register.", TITLE, GOLD, 215, 1.5)]),
+    (0, -1, 3.2, TOP, [("Just got your", DISP, WHITE, 105, -1), ("UAE licence?", DISP, GOLD, 210, -1)]),
+    (0, 3.25, 6.8, TOP, [("Your Corporate Tax", TITLE, WHITE, 100, 0), ("clock just started.", TITLE, GOLD, 190, 0.9)]),
+    (0, 6.85, 12.25, TOP, [("3 MONTHS", DISP, GOLD, 115, 0), ("to register.", TITLE, WHITE, 215, 0.6)]),
+    (1, 0.0, 3.0, TOP, [("No profit yet?", DISP, WHITE, 115, 0), ("Still register.", TITLE, GOLD, 215, 1.7)]),
+    (1, 3.05, 6.1, TOP, [("Free zone?", DISP, WHITE, 115, 0), ("Yep, still register.", TITLE, GOLD, 215, 1.75)]),
     (1, 6.15, 12.25, TOP, [("AED 10,000", DISP, GOLD, 115, 0), ("fine if you miss it.", TITLE, WHITE, 215, 0.6)]),
-    (2, 0.1, 2.9, TOP, [("Good news:", DISP, WHITE, 115, 0), ("it's easy.", DISP, GOLD, 225, 1.5)]),
-    (2, 2.95, 6.4, TOP, [("Online on EmaraTax", TITLE, WHITE, 100, 0), ("about 25 minutes.", TITLE, GOLD, 190, 1.6)]),
-    (2, 6.45, 8.9, BOT, [("Don't wait for", DISP, WHITE, 115, 0), ("month 3.", DISP, GOLD, 225, 0.6)]),
+    (2, 0.1, 2.9, TOP, [("Honestly?", DISP, WHITE, 115, 0), ("It's easy.", DISP, GOLD, 225, 1.65)]),
+    (2, 2.95, 6.5, TOP, [("Online on EmaraTax", TITLE, WHITE, 100, 0), ("about 25 minutes.", TITLE, GOLD, 190, 1.9)]),
+    (2, 6.6, 9.0, BOT, [("Don't wait for", DISP, WHITE, 115, 0), ("month 3.", DISP, GOLD, 225, 0.9)]),
 ]
 
 
