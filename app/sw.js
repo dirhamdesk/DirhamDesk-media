@@ -1,0 +1,6 @@
+// Lets the app open without internet. Stores app files only, never user data.
+const V='dirham-desk-90f3d3d6ab',F=["./", "app.js", "ask.js", "dates.js", "docs.js", "engine.js", "fonts/fonts.css", "fonts/manrope-latin-400-normal.woff2", "fonts/manrope-latin-500-normal.woff2", "fonts/manrope-latin-600-normal.woff2", "fonts/manrope-latin-700-normal.woff2", "fonts/montserrat-700.woff2", "fta.js", "fx.js", "icons/apple-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "lib/pdf.min.js", "lib/pdf.worker.min.js", "lib/xlsx.full.min.js", "manifest.webmanifest", "mr-dirham.webp", "sample.js"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dirham-desk-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;
+  e.respondWith(fetch(e.request).catch(()=>caches.match(u.pathname).then(r=>r||(e.request.mode==='navigate'?caches.match('./'):Response.error()))))});
